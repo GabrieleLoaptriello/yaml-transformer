@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yaml-transformer"
+description = "Declarative YAML transformation CLI driven by an external rules file."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "PyYAML>=6.0",
+]
+dynamic = ["version"]
+
+[project.scripts]
+yaml-transformer = "yaml_transformer.cli:main"
+
+[tool.setuptools]
+packages = ["yaml_transformer"]
+
+[tool.setuptools.dynamic]
+version = { attr = "yaml_transformer.__version__" }
